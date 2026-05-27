@@ -43,6 +43,9 @@ The frontend Nginx container proxies browser `/api` requests to the backend
 container. The backend and Node-RED should connect to PostgreSQL using host
 `postgres` and port `5432` inside Compose.
 
+PostgreSQL runs with the `TZ` value from `.env` so Node-RED-generated
+timestamps match the frontend's local rolling time window.
+
 ## Database Data
 
 The repository includes `postgres/init/10-spirit-schema.sql` and
